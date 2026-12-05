@@ -1,69 +1,228 @@
-import Image from "next/image";
+
+import "./globals.css";
+
+const projects = [
+  {
+    number: "01",
+    name: "Fuel&Go",
+    category: "AI-Powered Mobile Application",
+    description:
+      "A fuel delivery and smart vehicle services platform featuring order management, driver dashboards, scheduling, and AI-powered fuel prediction.",
+    stack: "React Native · Node.js · Firebase · Google Maps",
+  },
+  {
+    number: "02",
+    name: "E-commerce Solutions",
+    category: "Shopify & Web Development",
+    description:
+      "Modern e-commerce experiences with custom Shopify sections, responsive storefronts, product management, and tailored user interfaces.",
+    stack: "Shopify · Liquid · JavaScript · CSS",
+  },
+  {
+    number: "03",
+    name: "Business Automation",
+    category: "AI & Workflow Automation",
+    description:
+      "Automated business workflows that connect platforms, reduce repetitive tasks, and improve operational efficiency.",
+    stack: "n8n · Make · APIs · AI",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main id="top">
+      <nav className="navbar">
+        <a href="#top" className="logo">
+          ELIE<span>.</span>
+        </a>
+
+        <div className="nav-links">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </nav>
+
+      {/* HERO SECTION */}
+      <section className="hero">
+        <p className="eyebrow">FULL-STACK DEVELOPER</p>
+
+        <h1>
+          Building digital
+          <br />
+          experiences that
+          <br />
+          <span>make an impact.</span>
+        </h1>
+
+        <p className="hero-description">
+          I’m Elie Seklawi, a developer passionate about building
+          web applications, e-commerce experiences, and intelligent
+          automation solutions.
+        </p>
+
+        <div className="hero-buttons">
+          <a href="#projects" className="button primary">
+            Explore my work ↗
+          </a>
+
+          <a href="#contact" className="button secondary">
+            Get in touch
+          </a>
+        </div>
+
+        <div className="hero-bottom">
+          <span>WEB DEVELOPMENT</span>
+          <span>AI & AUTOMATION</span>
+          <span>ECOMMERCE</span>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section className="about section" id="about">
+        <p className="eyebrow">01 / ABOUT ME</p>
+
+        <h2>
+          Turning ideas into
+          <br />
+          <span>functional digital products.</span>
+        </h2>
+
+        <p className="section-description">
+          I combine development, problem-solving, and creativity
+          to build digital solutions for businesses and users.
+          From frontend interfaces to backend systems and
+          automation, I enjoy working across the entire
+          development process.
+        </p>
+      </section>
+
+      {/* PROJECTS SECTION */}
+      <section className="projects section" id="projects">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">02 / SELECTED WORK</p>
+            <h2>
+              Projects<span>.</span>
+            </h2>
+          </div>
+
+          <p>Some things I’ve built</p>
+        </div>
+
+        <div className="project-list">
+          {projects.map((project) => (
+            <article
+              className="project-card"
+              key={project.number}
+            >
+              <span className="project-number">
+                {project.number}
+              </span>
+
+              <div className="project-content">
+                <p className="project-category">
+                  {project.category}
+                </p>
+
+                <h3>{project.name}</h3>
+
+                <p className="project-description">
+                  {project.description}
+                </p>
+
+                <p className="project-stack">
+                  {project.stack}
+                </p>
+              </div>
+
+              <span className="project-arrow">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* SKILLS SECTION */}
+      <section className="skills section">
+        <p className="eyebrow">03 / MY TOOLKIT</p>
+
+        <h2>Technologies I work with</h2>
+
+        <div className="skills-grid">
+          <div>
+            <h3>Frontend</h3>
+            <p>
+              React · Next.js · TypeScript · JavaScript · CSS
+            </p>
+          </div>
+
+          <div>
+            <h3>Backend</h3>
+            <p>
+              Node.js · Express · REST APIs · PostgreSQL · Firebase
+            </p>
+          </div>
+
+          <div>
+            <h3>E-commerce</h3>
+            <p>Shopify · Liquid · WordPress</p>
+          </div>
+
+          <div>
+            <h3>Automation & Tools</h3>
+            <p>
+              n8n · Make · Git · Docker · OpenAI APIs
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section className="contact section" id="contact">
+        <p className="eyebrow">04 / LET’S CONNECT</p>
+
+        <h2>
+          Have a project
+          <br />
+          in mind?
+        </h2>
+
+        <p className="section-description">
+          I’m open to opportunities, collaborations, and
+          interesting projects.
+        </p>
+
+        <div className="contact-links">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href="mailto:elie.siklawi12@gmail.com"
+            className="button primary"
+          >
+            Email me ↗
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/elie-seklawi-a9380b21b/"
+            className="button secondary"
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            LinkedIn ↗
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer>
+        <a href="#top" className="logo">
+          ELIE<span>.</span>
+        </a>
+
+        <p>
+          Designed & built by Elie Seklawi © 2026
+        </p>
+
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </main>
   );
 }
